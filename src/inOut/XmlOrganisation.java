@@ -41,7 +41,7 @@ import to.ResultatPuce;
  */
 public class XmlOrganisation
 {
-  // Déclaration des variables Document et de la racine
+  // DÃ©claration des variables Document et de la racine
   private static Document document;
   private static Element racine;
   private static String EASYGEC = "easygec";
@@ -71,11 +71,11 @@ public class XmlOrganisation
 
 
   /**
-   * Méthode lisant le fichier XML passé en paramètre et construisant 
+   * MÃ©thode lisant le fichier XML passÃ© en paramÃ¨tre et construisant 
    * Le vecteur contenant tous les parcours
    * @param fichier
    */
-  // Méthode de lecture du fichier XML
+  // MÃ©thode de lecture du fichier XML
   public  static void lecture(EasyGec easyGec, String fichier)
   {
     SAXBuilder sxb = new SAXBuilder();
@@ -100,7 +100,7 @@ public class XmlOrganisation
     recupereAllResultats(easyGec);
   }
   
-  // Méthode récupérant toutes les resultats
+  // MÃ©thode rÃ©cupÃ©rant toutes les resultats
   private static void recupereAllResultats(EasyGec easyGec)
   {
     Element result = racine.getChild(RESULTATS);
@@ -149,7 +149,7 @@ public class XmlOrganisation
     }
   }
   
-  // Méthode récupérant toutes les orienteurs
+  // MÃ©thode rÃ©cupÃ©rant toutes les orienteurs
   private static void recupereAllOrienteurs(EasyGec easyGec)
   {
     Element result = racine.getChild(ORIENTEURS);
@@ -178,7 +178,7 @@ public class XmlOrganisation
     }
   }
   
-  // Méthode récupérant toutes les parcours
+  // MÃ©thode rÃ©cupÃ©rant toutes les parcours
   private static void recupereAllCircuits(EasyGec easyGec)
   {
     Element pars = racine.getChild(CIRCUITS);
@@ -225,16 +225,16 @@ public class XmlOrganisation
   }
   
   /**
-   * Méthode créant le fichier XML passé en paramètre 
+   * MÃ©thode crÃ©ant le fichier XML passÃ© en paramÃ¨tre 
    * et enregistrant le Raid
    * @param fichier
    */
   
   
-  //Méthode qui enregistre au format XML le Raid
+  //MÃ©thode qui enregistre au format XML le Raid
   public static void enregistre(EasyGec easyGec, String fichier)
   {
-    //Déclaration des variables Document et de la racine
+    //DÃ©claration des variables Document et de la racine
     Element racine = new Element(EASYGEC);
     Document document = new Document(racine);
     Element version = new Element(VERSION);
@@ -307,7 +307,7 @@ public class XmlOrganisation
     }
     racine.addContent(orients);
     
-    //Lecture du vecteur de résultats et construction de la structure XML
+    //Lecture du vecteur de rÃ©sultats et construction de la structure XML
     Element rs = new Element(RESULTATS);
     for(int i =0;i<easyGec.getResultats().getResultats().size();i++)
     {
@@ -373,11 +373,11 @@ public class XmlOrganisation
      }
     catch (FileNotFoundException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture: "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture: "+e.getClass().getName()+", "+e.getMessage());
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture: "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture: "+e.getClass().getName()+", "+e.getMessage());
     }
   }
 }

@@ -31,7 +31,7 @@ import to.Circuit;
  */
 public class XmlOcadCircuit
 {
-  // Déclaration des variables Document et de la racine
+  // DÃ©claration des variables Document et de la racine
   private static Document document;
   private static Element racine;
   private static String IOFVERSIONV2 = "IOFVersion";
@@ -50,11 +50,11 @@ public class XmlOcadCircuit
 
 
   /**
-   * Méthode lisant le fichier XML passé en paramètre et construisant 
+   * MÃ©thode lisant le fichier XML passÃ© en paramÃ¨tre et construisant 
    * Le vecteur contenant tous les parcours
    * @param fichier
    */
-  // Méthode de lecture du fichier XML
+  // MÃ©thode de lecture du fichier XML
   public  static void importer(EasyGec easyGec, String fichier)
   {
     SAXBuilder sxb = new SAXBuilder(false);
@@ -98,7 +98,7 @@ public class XmlOcadCircuit
     }
   }
   
-  // Méthode récupérant toutes les categories
+  // MÃ©thode rÃ©cupÃ©rant toutes les categories
   public static void recupereCourseV2(EasyGec easyGec)
   {
     List<?> courses = racine.getChildren(COURSE);
@@ -141,7 +141,7 @@ public class XmlOcadCircuit
     }
   }
   
-  // Méthode récupérant toutes les categories
+  // MÃ©thode rÃ©cupÃ©rant toutes les categories
   public static void recupereTousPostesV2(EasyGec easyGec)
   {
     Circuit circuit = new Circuit();
@@ -159,7 +159,7 @@ public class XmlOcadCircuit
     easyGec.getCircuit().getCircuits().add(circuit);
   }
   
-  // Méthode récupérant toutes les categories
+  // MÃ©thode rÃ©cupÃ©rant toutes les categories
   public static void recupereCourseV3(EasyGec easyGec)
   {
     Element race = racine.getChild(RACECOURSEDATA, racine.getNamespace());
@@ -192,7 +192,7 @@ public class XmlOcadCircuit
     }
   }
   
-  // Méthode récupérant toutes les categories
+  // MÃ©thode rÃ©cupÃ©rant toutes les categories
   public static void recupereTousPostesV3(EasyGec easyGec)
   {
     Circuit circuit = new Circuit();

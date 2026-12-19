@@ -28,14 +28,14 @@ import to.MappagesAbc;
  * Titre : JDomParse.java
  * </P>
  * <P>
- * Description : Classe métier permettant de lire un fichier XML contenant les personnes
+ * Description : Classe mÃ©tier permettant de lire un fichier XML contenant les personnes
  * </P>
  * @author Thierry PORRET
  *
  */
 public class Config
 {
-  // Déclaration des variables Document et de la racine
+  // DÃ©claration des variables Document et de la racine
   private static Document document;
   private static Element racine;
   private static String CONFIG = "config";
@@ -48,11 +48,11 @@ public class Config
   private static String MAP = "map";
   
   /**
-   * Méthode lisant le fichier XML passé en paramètre et construisant 
+   * MÃ©thode lisant le fichier XML passÃ© en paramÃ¨tre et construisant 
    * Le vecteur contenant toutes les personnes
    * @param String fichier
    */
-  // Méthode de lecture du fichier XML
+  // MÃ©thode de lecture du fichier XML
   public  static void lectureFichier(EasyGec easygec, String fichier)
   {
     SAXBuilder sxb = new SAXBuilder();
@@ -62,7 +62,7 @@ public class Config
     }
     catch (JDOMException e)
     {
-      JOptionPane.showMessageDialog(null,"Le fichier de configuration est introuvable. Un nouveau fichier a été généré.");
+      JOptionPane.showMessageDialog(null,"Le fichier de configuration est introuvable. Un nouveau fichier a Ã©tÃ© gÃ©nÃ©rÃ©.");
       easygec.getMappagesCourant().setMappagesAbcInitial();
       easygec.getMappages().add(easygec.getMappagesCourant());
       enregistre(easygec, "config.xml");
@@ -70,7 +70,7 @@ public class Config
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Le fichier de configuration est introuvable. Un nouveau fichier a été généré.");
+      JOptionPane.showMessageDialog(null,"Le fichier de configuration est introuvable. Un nouveau fichier a Ã©tÃ© gÃ©nÃ©rÃ©.");
       easygec.getMappagesCourant().setMappagesAbcInitial();
       easygec.getMappages().add(easygec.getMappagesCourant());
       enregistre(easygec, "config.xml");
@@ -132,14 +132,14 @@ public class Config
   
   /**
   /**
-   * Méthode créant le fichier XML passé en paramètre 
+   * MÃ©thode crÃ©ant le fichier XML passÃ© en paramÃ¨tre 
    * et enregistrant les personnes
    * @param String fichier
    */
-  //Méthode qui enregistre au format XML les personnes
+  //MÃ©thode qui enregistre au format XML les personnes
   public static void enregistre(EasyGec easygec, String fichier)
   {
-    //Déclaration des variables Document et de la racine
+    //DÃ©claration des variables Document et de la racine
     Element racine = new Element(CONFIG);
     Document document = new Document(racine);
 
@@ -184,11 +184,11 @@ public class Config
      }
     catch (FileNotFoundException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture: "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture: "+e.getClass().getName()+", "+e.getMessage());
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture: "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture: "+e.getClass().getName()+", "+e.getMessage());
     }
   }
   

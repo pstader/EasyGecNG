@@ -33,9 +33,9 @@ public class CsvResultatsDetailles
     {
       monFichier = new BufferedWriter ( new FileWriter ( chemin )) ;
 
-      StringBuffer buf = new StringBuffer("N° dép.;Puce;Ident. base de données;Nom;Prénom;Né;S;Plage;nc;Départ;Arrivée;Temps;Evaluation;N° club;Nom;Ville;Nat;" +
-      		"N° cat.;Court;Long;Num1;Num2;Num3;Text1;Text2;Text3;Adr. nom;Rue;Ligne2;Code Post.;Ville;Tél.;Fax;E-mail;Id/Club;Louée;Engagement;Payé;Circuit N°;" +
-      		"Circuit;km;m;Postes du circuit;Pl;Poinçon de départ;Arrivée (P)");
+      StringBuffer buf = new StringBuffer("NÂ° dÃ©p.;Puce;Ident. base de donnÃ©es;Nom;PrÃ©nom;NÃ©;S;Plage;nc;DÃ©part;ArrivÃ©e;Temps;Evaluation;NÂ° club;Nom;Ville;Nat;" +
+      		"NÂ° cat.;Court;Long;Num1;Num2;Num3;Text1;Text2;Text3;Adr. nom;Rue;Ligne2;Code Post.;Ville;TÃ©l.;Fax;E-mail;Id/Club;LouÃ©e;Engagement;PayÃ©;Circuit NÂ°;" +
+      		"Circuit;km;m;Postes du circuit;Pl;PoinÃ§on de dÃ©part;ArrivÃ©e (P)");
       String tampon = buf.toString();
       monFichier . write ( tampon , 0 , tampon . length ());
       monFichier . newLine ( ) ;
@@ -50,7 +50,7 @@ public class CsvResultatsDetailles
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
       return;
     }
   }
@@ -63,7 +63,7 @@ public class CsvResultatsDetailles
       monFichier = new BufferedWriter ( new FileWriter ( chemin )) ;
 
       StringBuffer buf = new StringBuffer("Identifiant;" +
-          "Circuit;Nb de postes;Place;Départ;Arrivée;Temps;");
+          "Circuit;Nb de postes;Place;DÃ©part;ArrivÃ©e;Temps;");
       String tampon = buf.toString();
       monFichier . write ( tampon , 0 , tampon . length ());
       monFichier . newLine ( ) ;
@@ -75,7 +75,7 @@ public class CsvResultatsDetailles
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
       return;
     }
   }
