@@ -1,0 +1,75 @@
+plugins {
+    id 'application'
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// The sources keep their historical layout: Java files and resources (icons, sounds) live side by side in src/.
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+        resources {
+            srcDirs = ['src']
+            exclude '**/*.java', 'META-INF/**'
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    implementation project(':gecosi')
+    implementation 'com.fazecast:jSerialComm:2.10.2'
+    implementation files('lib/jdom.jar')
+}
+
+application {
+    mainClass = 'ihm.IhmEasyGec'
+    // Java 18+ reads and writes files as UTF-8 by default. COMPAT keeps the Java 8 behaviour (the OS encoding),
+    // so CSV files made in Excel on Windows still load with their accents intact.
+    applicationDefaultJvmArgs = ['-Dfile.encoding=COMPAT']
+}
+
+// Runnable jar with all dependencies included: java -jar build/libs/easygecng-all.jar
+tasks.register('fatJar', Jar) {
+    group = 'build'
+    description = 'Builds a runnable jar that includes all dependencies.'
+    archiveClassifier = 'all'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes 'Main-Class': application.mainClass
+    }
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+}
+tasks.named('assemble') { dependsOn 'fatJar' }
