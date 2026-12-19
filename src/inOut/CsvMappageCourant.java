@@ -45,7 +45,7 @@ public class CsvMappageCourant
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
       return;
     }
   }

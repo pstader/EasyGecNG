@@ -46,7 +46,7 @@ public class HtmlResultatDetaille
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
       return;
     }
   }
@@ -60,7 +60,7 @@ public class HtmlResultatDetaille
       monFichier = new BufferedWriter ( new FileWriter ( chemin )) ;
       
       StringBuffer tampon = new StringBuffer();
-      tampon.append("<html><style>td {padding: 10px;}</style><body><h1>Résultats détaillés par identifiant</h1>");
+      tampon.append("<html><style>td {padding: 10px;}</style><body><h1>RÃ©sultats dÃ©taillÃ©s par identifiant</h1>");
       tampon.append(easyGec.getResultatsDetailleIdentifiantToHtml());
       tampon.append("</body></html>");
       
@@ -71,7 +71,7 @@ public class HtmlResultatDetaille
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture du fichier d'export : "+e.getClass().getName()+", "+e.getMessage());
       return;
     }
   }

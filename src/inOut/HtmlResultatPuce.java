@@ -41,7 +41,7 @@ public class HtmlResultatPuce
       //tampon.append("<b>" + re.getCircuit().getNom() + "</b><br><br>");
       tampon.append(re.toHtml());
       //tampon.append("<font size=2>" + geraid.piedPage + "</font><br>");
-      tampon.append("<br><b>Chronométré avec EasyGec</b>");
+      tampon.append("<br><b>ChronomÃ©trÃ© avec EasyGec</b>");
       tampon.append("</font>");
       tampon.append("</body></html>");
       monFichier . write ( tampon.toString() , 0 , tampon . length ());
@@ -51,7 +51,7 @@ public class HtmlResultatPuce
     }
     catch (IOException e)
     {
-      JOptionPane.showMessageDialog(null,"Erreur d'écriture du fichier en html : "+e.getClass().getName()+", "+e.getMessage());
+      JOptionPane.showMessageDialog(null,"Erreur d'Ã©criture du fichier en html : "+e.getClass().getName()+", "+e.getMessage());
       return;
     }
   }

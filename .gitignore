@@ -28,3 +28,9 @@ out/
 
 # easygec generated file
 temp.html
+# Gradle
+.gradle/
+build/
+
+# Generated at runtime
+config.xml

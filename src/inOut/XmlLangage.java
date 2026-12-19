@@ -31,7 +31,7 @@ import to.langage;
  */
 public class XmlLangage
 {
-  // Déclaration des variables Document et de la racine
+  // DÃ©claration des variables Document et de la racine
   private static Document document;
   private static Element racine;
   private static String LANGS = "langs";
@@ -43,11 +43,11 @@ public class XmlLangage
 
 
   /**
-   * Méthode lisant le fichier XML passé en paramètre et construisant 
+   * MÃ©thode lisant le fichier XML passÃ© en paramÃ¨tre et construisant 
    * Le vecteur contenant tous les parcours
    * @param fichier
    */
-  // Méthode de lecture du fichier XML
+  // MÃ©thode de lecture du fichier XML
   public  static void lecture(EasyGec easyGec, String fichier)
   {
     SAXBuilder sxb = new SAXBuilder();
@@ -68,7 +68,7 @@ public class XmlLangage
     recupereAllStrings(easyGec);
   }
   
-  // Méthode récupérant toutes les orienteurs
+  // MÃ©thode rÃ©cupÃ©rant toutes les orienteurs
   private static void recupereAllStrings(EasyGec easyGec)
   {
     Element result = racine.getChild(STRINGS);
@@ -95,7 +95,7 @@ public class XmlLangage
     }
   }
   
-  // Méthode récupérant toutes les parcours
+  // MÃ©thode rÃ©cupÃ©rant toutes les parcours
   private static void recupereAllLangs(EasyGec easyGec)
   {
     Element pars = racine.getChild(LANGS);

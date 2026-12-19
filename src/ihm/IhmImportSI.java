@@ -83,7 +83,7 @@ public class IhmImportSI extends JDialog
         chooser.setCurrentDirectory(new File(ihm.easyGec.getRepertoire()));
         
         int returnVal = chooser.showOpenDialog(IhmImportSI.this);
-        // Si un fichier a été choisi
+        // Si un fichier a Ã©tÃ© choisi
         if(returnVal == JFileChooser.APPROVE_OPTION) 
         {
           IhmImportSI.this.ihm.easyGec.getOrienteursSi().getOrienteurs().clear();
@@ -165,7 +165,7 @@ public class IhmImportSI extends JDialog
         chooser.setCurrentDirectory(new File(ihm.easyGec.getRepertoire()));
         
         int returnVal = chooser.showOpenDialog(IhmImportSI.this);
-        // Si un fichier a été choisi
+        // Si un fichier a Ã©tÃ© choisi
         if(returnVal == JFileChooser.APPROVE_OPTION) 
         {
           lblFichierLogSi.setText(chooser.getSelectedFile().getAbsolutePath());

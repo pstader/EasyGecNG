@@ -3,7 +3,7 @@
 ## Tools
 
 - A Java IDE such as IntelliJ or Eclipse
-- Release builder - we have not successfully set this up yet (Ant or Gradle)
+- Gradle, through the included wrapper (`./gradlew` on Linux/macOS, `gradlew.bat` on Windows). No separate install needed.
 - Git for source control; repo is on github
 - Javadoc for documentation generation (aspirational; not used yet)
 
@@ -14,16 +14,33 @@
 - Use simple Java to make it easier to read (POJO or close)
 - Swing UI
 
-EasyGec is dependent on an older version of Java, 1.8 (i.e., 8). There may even be a requirement for a specific 1.8 version.
-We do not yet know what forces this dependency. We would like the code to be able to work with more recent Java
-versions, to avoid having to install an older JRE in order to run the program.
+EasyGecNG targets Java 21. The old Java 8 dependency came from an unused JavaFX import (JavaFX left the JDK after
+Java 8) and from the Applet sound API, which is deprecated for removal. Both have been replaced.
+
+Java 18 and later read and write files as UTF-8 by default, where Java 8 used the operating system's encoding.
+To keep CSV and HTML files compatible with what EasyGec produced before (for example CSV files saved from Excel
+on Windows), the app is started with `-Dfile.encoding=COMPAT`. `./gradlew run` does this for you; if you start the
+jar by hand, add that option.
+
+### Building and running
+
+- `./gradlew build` compiles everything, runs the tests and makes `build/libs/easygecng-all.jar`, a runnable jar
+  with all dependencies included.
+- `./gradlew run` starts the app.
+- `java -Dfile.encoding=COMPAT -jar build/libs/easygecng-all.jar` runs the built jar.
+- In IntelliJ, open the folder as a Gradle project (File > Open, pick `build.gradle`).
+
+Source files are UTF-8.
 
 ### Libraries
 
 Minimize use to keep it simple.
 
-- GecoSI (include RXTX) for SPORTident communication
-- ...
+- GecoSI for SPORTident communication. Its source is included in the `gecosi/` folder (MIT license, from
+  https://github.com/sdenier/GecoSI) so it can be built and adapted together with EasyGecNG. It still uses RXTX for
+  serial port access; moving it to jSerialComm is the next step.
+- jSerialComm (from Maven Central) for listing serial ports
+- JDOM 1 (`lib/jdom.jar`) for XML
 
 ### Good Practices
 

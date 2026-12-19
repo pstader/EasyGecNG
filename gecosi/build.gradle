@@ -1,0 +1,22 @@
+// GecoSI: SPORTident communication library by Simon Denier (MIT license, see LICENSE in this folder).
+// Copied from https://github.com/sdenier/GecoSI so it can be built and adapted together with EasyGecNG.
+
+sourceSets {
+    main {
+        java { srcDirs = ['src'] }
+    }
+    test {
+        java { srcDirs = ['test'] }
+    }
+}
+
+dependencies {
+    // Serial port access. Still RXTX for now; to be replaced by jSerialComm.
+    api 'org.rxtx:rxtx:2.1.7'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:3.12.4'
+    // Newer Byte Buddy so Mockito 3 can mock classes on Java 21
+    testImplementation 'net.bytebuddy:byte-buddy:1.15.11'
+    testImplementation 'net.bytebuddy:byte-buddy-agent:1.15.11'
+}

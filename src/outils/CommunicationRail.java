@@ -22,7 +22,7 @@ public class CommunicationRail
   boolean communication;
  
   /**constructeur initialise le driver de la com et repertorie toutes les ports present sur l'ordinateur.
-  ATTENTION si ce constructeur est appeller une deuxieme fois, les ports détecté s'ajouteront à ceux détéctés lors du premier appel.  
+  ATTENTION si ce constructeur est appeller une deuxieme fois, les ports dÃ©tectÃ© s'ajouteront Ã  ceux dÃ©tÃ©ctÃ©s lors du premier appel.  
   */
   public CommunicationRail()
   {

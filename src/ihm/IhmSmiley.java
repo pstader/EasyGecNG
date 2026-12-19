@@ -1,7 +1,5 @@
 package ihm;
 
-import java.applet.Applet;
-import java.applet.AudioClip;
 import java.awt.*;
 
 import javax.swing.ImageIcon;
@@ -16,8 +14,8 @@ import javax.swing.text.html.HTMLDocument;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
-import javafx.geometry.Pos;
 import metier.EasyGec;
+import outils.Son;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -28,9 +26,9 @@ public class IhmSmiley extends JDialog
    * 
    */
   private static final long serialVersionUID = 7632301975013806226L;
-  public AudioClip applause = Applet.newAudioClip(getClass().getResource("/sons/applause.wav"));
-  public AudioClip encouragement = Applet.newAudioClip(getClass().getResource("/sons/encouragement.wav"));
-  public AudioClip ohno = Applet.newAudioClip(getClass().getResource("/sons/ohno.wav"));
+  public Son applause = new Son("/sons/applause.wav");
+  public Son encouragement = new Son("/sons/encouragement.wav");
+  public Son ohno = new Son("/sons/ohno.wav");
   public static Dimension dimEcran = Toolkit.getDefaultToolkit().getScreenSize(); // r�cup�ration de la dimension de l'�cran  //  @jve:decl-index=0:
   private ImageIcon icon;
   private JEditorPane editorPane;
